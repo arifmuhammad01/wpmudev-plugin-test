@@ -1,0 +1,49 @@
+{
+	"name": "wpmudev/plugintest",
+	"description": "A plugin focused on testing coding skills.",
+	"type": "project",
+	"config": {
+		"platform": {
+			"php": "7.4"
+		},
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
+	"homepage": "https://wpmudev.com/",
+	"license": "GPL-2.0+",
+	"authors": [
+		{
+			"name": "Incsub",
+			"homepage": "https://wpmudev.com"
+		}
+	],
+	"require": {
+		"php": ">=7.4",
+		"google/apiclient": "^2.15"
+	},
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.0",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"humbug/php-scoper": "^0.17.5",
+		"phpunit/phpunit": "^9.6",
+		"wp-cli/wp-cli": "^2.12",
+		"yoast/phpunit-polyfills": "^4.0"
+	},
+	"scripts": {
+		"post-install-cmd": [
+			"Google_Task_Composer::cleanup"
+		],
+		"post-update-cmd": [
+			"Google_Task_Composer::cleanup"
+		],
+		"build": [
+        "php -d memory_limit=1024M -d error_reporting='E_ALL & ~E_DEPRECATED' vendor/bin/php-scoper add-prefix --prefix='WPMUDEV\\Vendor' --output-dir='builds/vendor' --working-dir='.' core/ vendor/ app/"
+    	]
+		
+	},
+	"autoload": {
+        "classmap": ["core/", "app/"]
+	}
+}
